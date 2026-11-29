@@ -53,6 +53,7 @@ class MainActivity : AppCompatActivity() {
         val switchGameMode = findViewById<MaterialSwitch>(R.id.switchGameMode)
         val switchToastAlerts = findViewById<MaterialSwitch>(R.id.switchToastAlerts)
         val btnPermission = findViewById<MaterialButton>(R.id.btnPermission)
+        val btnCleanRoblox = findViewById<MaterialButton>(R.id.btnCleanRoblox)
         val btnCleanNow = findViewById<MaterialButton>(R.id.btnCleanNow)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -86,6 +87,11 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "Включите Game Cache Cleaner в списке служб", Toast.LENGTH_LONG).show()
         }
 
+        // Быстрая очистка только Roblox
+        btnCleanRoblox.setOnClickListener {
+            startSingleAppCleaning("com.roblox.client")
+        }
+
         btnCleanNow.setOnClickListener {
             startManualCleaning()
         }
@@ -114,6 +120,24 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         uiHandler.removeCallbacks(updateUiRunnable)
+    }
+
+    private fun startSingleAppCleaning(targetPackage: String) {
+        try {
+            packageManager.getApplicationInfo(targetPackage, 0)
+        } catch (e: PackageManager.NameNotFoundException) {
+            Toast.makeText(this, "Roblox не найден на устройстве", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        appQueue.clear()
+        appQueue.add(targetPackage)
+
+        CacheCleanerService.isCleaning = true
+        CacheCleanerService.onStepFinished = {
+            runOnUiThread { cleanNextApp() }
+        }
+        cleanNextApp()
     }
 
     private fun startManualCleaning() {
@@ -155,7 +179,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        tvStatusDesc.text = "Очистка вручную... Осталось приложений: ${appQueue.size}"
+        tvStatusDesc.text = "Очистка... Осталось приложений: ${appQueue.size}"
         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
             data = Uri.parse("package:$nextPackage")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
