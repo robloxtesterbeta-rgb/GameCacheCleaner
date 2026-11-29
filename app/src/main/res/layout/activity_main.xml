@@ -153,7 +153,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Глубокая ручная очистка"
+                    android:text="Быстрая и глубокая очистка"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -169,11 +169,23 @@
                     app:cornerRadius="12dp"
                     android:layout_marginBottom="10dp" />
 
+                <!-- НОВАЯ КНОПКА ТОЛЬКО ДЛЯ ROBLOX -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCleanRoblox"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="Очистить кэш Roblox (3 сек)"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#E53935"
+                    app:cornerRadius="12dp"
+                    android:layout_marginBottom="10dp" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCleanNow"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
-                    android:text="2. Очистить всё прямо сейчас"
+                    android:text="2. Очистить все приложения"
                     android:textSize="15sp"
                     app:backgroundTint="#6200EE"
                     app:cornerRadius="12dp" />
